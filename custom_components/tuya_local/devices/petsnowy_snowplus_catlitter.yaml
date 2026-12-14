@@ -34,6 +34,7 @@ entities:
       - id: 6
         name: sensor
         type: integer
+        optional: true
         unit: g
         class: measurement
   - entity: button
@@ -215,3 +216,73 @@ entities:
       - id: 112
         type: boolean
         name: button
+  - entity: sensor
+    name: Last visit weight
+    class: weight
+    dps:
+      - id: 116
+        type: hex
+        optional: true
+        name: sensor
+        mask: "FFFF0000"
+        unit: g
+        class: measurement
+      - id: 116
+        type: string
+        optional: true
+        name: toilet_record
+  - entity: sensor
+    name: Last visit duration
+    class: duration
+    dps:
+      - id: 116
+        type: hex
+        optional: true
+        name: sensor
+        mask: "0000FFFF"
+        unit: s
+        class: measurement
+  - entity: button
+    name: Pause cleaning
+    icon: "mdi:pause"
+    dps:
+      - id: 110
+        type: boolean
+        name: button
+  - entity: button
+    name: Resume cleaning
+    icon: "mdi:play"
+    dps:
+      - id: 111
+        type: boolean
+        optional: true
+        name: button
+  - entity: button
+    name: Cancel emptying
+    icon: "mdi:cancel"
+    category: config
+    dps:
+      - id: 115
+        type: boolean
+        optional: true
+        name: button
+  - entity: switch
+    name: Scheduled deodorization
+    icon: "mdi:calendar-clock"
+    category: config
+    dps:
+      - id: 117
+        type: boolean
+        name: switch
+  - entity: switch
+    name: Scheduled cleaning
+    icon: "mdi:calendar-clock"
+    category: config
+    dps:
+      - id: 118
+        type: boolean
+        name: switch
+      - id: 105
+        type: base64
+        optional: true
+        name: schedule
